@@ -45,7 +45,7 @@ pytest
   `{"errors": {"horse_power": "must be a positive integer"}}`
 - **404 Not Found** - no vehicle with that VIN (GET/PUT/DELETE)
 
-## notes
+## Notes
 - The VIN is the unique identifier. It is the table's primary key (uniqueness and lookups ignore case)
 - VIN must be 17 letters/digits, excluding I, O, Q.
 - On PUT, the VIN in the URL is used; the VIN can't be changed.
