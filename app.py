@@ -34,6 +34,11 @@ def validate(v):
     if not (isinstance(v.get("vin"), str) and re.fullmatch(r"[A-HJ-NPR-Z0-9]{17}", v["vin"], re.I)):
         errors["vin"] = "must be 17 letters/digits (no I, O, Q)"
 
+    # reject non real fuel types
+    if(v["fuel_type"].lower() not in ["gasoline", "diesel", "electric", "hybrid"]):
+        errors["fuel_type"] = "must be a valid fuel type (Gasoline, Disel, Electric, Hybrid)"
+
+
     for f in STRING_FIELDS:
         if not (isinstance(v.get(f), str) and v[f].strip()):
             errors[f] = "must be a non-empty string"
@@ -129,7 +134,7 @@ def update_vehicle(vin):
         return invalid(errors)
     
     sets = ", ".join(f"{f} = ?" for f in FIELDS if f != "vin")
-    
+
     db.execute(f"UPDATE vehicle SET {sets} WHERE vin = ?",
                [body[f] for f in FIELDS if f != "vin"] + [vin])
     db.commit()

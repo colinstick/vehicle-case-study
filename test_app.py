@@ -90,3 +90,9 @@ def test_put_invalid_is_422(client):
     client.post("/vehicle", json=VEHICLE)
     r = client.put("/vehicle/1HGCM82633A004352", json={**VEHICLE, "model_year": 1800})
     assert r.status_code == 422
+
+def test_chopped_fuel_type(client):
+    r = client.post("/vehicle", json={**VEHICLE, "fuel_type": "Diesel"})
+    assert r.status_code == 201
+    r = client.post("/vehicle", json={**VEHICLE, "fuel_type": "Magic"})
+    assert r.status_code == 422
