@@ -25,7 +25,7 @@ pytest
 | PUT | /vehicle/{vin} | 200 | Update a vehicle, returns it |
 | DELETE | /vehicle/{vin} | 204 | Delete a vehicle |
 
-## Vehicle JSON
+## Vehicle JSON Example
 ```json
 {
   "vin": "1HGCM82633A004352",
@@ -45,8 +45,8 @@ pytest
   `{"errors": {"horse_power": "must be a positive integer"}}`
 - **404 Not Found** - no vehicle with that VIN (GET/PUT/DELETE)
 
-## Notes / design decisions
-- The VIN is the unique identifier. It is the table's primary key with `COLLATE NOCASE`, so uniqueness and lookups ignore case.
+## notes
+- The VIN is the unique identifier. It is the table's primary key (uniqueness and lookups ignore case)
 - VIN must be 17 letters/digits, excluding I, O, Q.
 - On PUT, the VIN in the URL is used; the VIN can't be changed.
 - A duplicate VIN on POST returns 422.
