@@ -82,7 +82,13 @@ def get_vehicle(db, vin):
 @app.get("/vehicle")
 def list_vehicles():
     db = get_db()
-    rows = db.execute("SELECT * FROM vehicle ORDER BY vin").fetchall()
+
+    ft = request.args.get("fuel_type", type=str)
+
+    if ft is None:
+        rows = db.execute("SELECT * FROM vehicle ORDER BY vin").fetchall()
+    else:
+        rows = db.execute("SELECT * FROM vehicle WHERE fuel_type = ? ORDER BY vin", (ft,)).fetchall()
     return jsonify([dict(r) for r in rows]), 200
 
 

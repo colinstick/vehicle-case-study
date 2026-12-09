@@ -96,3 +96,23 @@ def test_chopped_fuel_type(client):
     assert r.status_code == 201
     r = client.post("/vehicle", json={**VEHICLE, "fuel_type": "Magic"})
     assert r.status_code == 422
+
+def test_filter_by_fuel(client):
+    r1 = client.post("/vehicle", json={**VEHICLE, "fuel_type": "Diesel"})
+    r2 = client.post("/vehicle", json={**VEHICLE, "fuel_type": "Electric", "vin": "AAAAA82633A004352"})
+    r3 = client.post("/vehicle", json={**VEHICLE, "fuel_type": "Diesel", "vin": "BBBBB82633A004352"})
+
+    assert r1.status_code == 201 and r2.status_code == 201 and r3.status_code == 201
+
+    rx = client.get("/vehicle")
+    assert len(rx.get_json()) == 3
+    
+
+    rx = client.get("/vehicle?fuel_type=Diesel")
+    assert len(rx.get_json()) == 2
+    rx = client.get("/vehicle?fuel_type=notreal")
+    assert len(rx.get_json()) == 0 and rx.status_code == 200
+    rx = client.get("/vehicle?fuel_type=Electric")
+    assert len(rx.get_json()) == 1
+    rx = client.get("/vehicle?fuel_type=Hybrid")
+    assert len(rx.get_json()) == 0
