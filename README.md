@@ -46,7 +46,7 @@ pytest
 - **404 Not Found** - no vehicle with that VIN (GET/PUT/DELETE)
 
 ## Notes
-- The VIN is the unique identifier. It is the table's primary key (uniqueness and lookups ignore case)
+- The VIN is the unique identifier. It is the table's primary key (uniqueness and lookups ignore case) and supplied *by the client*.
 - VIN must be 17 letters/digits, excluding I, O, Q.
 - On PUT, the VIN in the URL is used; the VIN can't be changed.
 - A duplicate VIN on POST returns 422.
