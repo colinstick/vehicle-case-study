@@ -6,5 +6,6 @@ CREATE TABLE IF NOT EXISTS vehicle (
     model_name        TEXT NOT NULL,
     model_year        INTEGER NOT NULL,
     purchase_price    REAL NOT NULL,
-    fuel_type         TEXT NOT NULL
+    fuel_type         TEXT NOT NULL,
+    color             TEXT NOT NULL
 );

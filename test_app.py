@@ -11,6 +11,7 @@ VEHICLE = {
     "model_year": 2003,
     "purchase_price": 15999.99,
     "fuel_type": "Gasoline",
+    "color": "red"
 }
 
 

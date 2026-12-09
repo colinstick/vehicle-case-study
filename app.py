@@ -7,9 +7,9 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 app.config["DB_PATH"] = os.environ.get("DB_PATH", "vehicles.db")
 
-STRING_FIELDS = ["manufacturer_name", "description", "model_name", "fuel_type"]
+STRING_FIELDS = ["manufacturer_name", "description", "model_name", "fuel_type", "color"]
 FIELDS = ["vin", "manufacturer_name", "description", "horse_power",
-          "model_name", "model_year", "purchase_price", "fuel_type"]
+          "model_name", "model_year", "purchase_price", "fuel_type", "color"]
 
 
 def get_db():
